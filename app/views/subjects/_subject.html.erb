@@ -1,0 +1,28 @@
+<div id="<%= dom_id subject %>">
+  <p>
+    <strong>Name:</strong>
+    <%= subject.name %>
+  </p>
+
+  <p>
+    <strong>Section:</strong>
+    <%= subject.section %>
+  </p>
+
+  <p>
+    <strong>Number of units:</strong>
+    <%= subject.number_of_units %>
+  </p>
+
+  <p>
+    <strong>Teacher:</strong>
+    <%= subject.teacher.name %>
+  </p>
+
+  <p>
+    <p>Attendance Lists:</p>
+    <% subject.attendance_lists.map do |list| %>
+      <p><%= link_to list.filename, list.blob %></p>
+      <% end %>
+  </p>
+</div>

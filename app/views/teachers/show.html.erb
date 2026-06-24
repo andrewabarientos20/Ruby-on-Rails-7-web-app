@@ -1,0 +1,35 @@
+<p id="notice"><%= notice %></p>
+<p>
+  <strong>Name:</strong>
+  <%= @teacher.name %>
+</p>
+<p>
+  <strong>Department:</strong>
+  <%= @teacher.department %>
+</p>
+<p>
+  <strong>Per Unit Rate:</strong>
+  <%= @teacher.per_unit_rate %>
+</p>
+<h3>List of Subjects: </h3>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Section</th>
+      <th>Number of Units</th>
+    </tr>
+  </thead>
+  <tbody>
+      <% @teacher.subjects.each do |subject| %>
+      <tr>
+          <td><%=subject.name %></td>
+          <td><%=subject.section %></td>
+          <td><%=subject.number_of_units %></td>
+        <td><%=link_to 'Show Subject', subject_path(subject)%></td>
+      </tr>
+  </tbody>
+</table>
+<%= link_to 'Edit', edit_teacher_path(@teacher) %>
+<%= link_to 'Back', teachers_path %>
+<% end %>

@@ -1,0 +1,31 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @subject %>
+
+<strong>List of Students:</strong>
+<br>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Year Level</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @subject.students.each do |student| %>
+    <tr>
+      <td><%=student.name %></td>
+      <td><%=student.year_level %></td>
+    </tr>
+    <% end %>
+  </tbody>
+  </table>
+
+  <br>
+
+<div>
+  <%= link_to "Edit this subject", edit_subject_path(@subject) %> |
+  <%= link_to "Back to subjects", subjects_path %>
+
+  <%= button_to "Destroy this subject", @subject, method: :delete %>
+</div>
